@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>はじめてのお金の相談｜ご予約</title>
+<meta property="og:title" content="はじめてのお金の相談｜ご予約">
+<meta property="og:description" content="Zoomでお話しする60分の相談です。ご都合のよい日時をお選びください。">
+<meta property="og:type" content="website">
+<script>
+/* =====================================================================
+   ここから下の枠だけを書き換えてください。
+   ===================================================================== */
+var OWNER = {
+  name:  "おのみちゆきこ",
+  title: "家計の話し相手",
+  pageTitle: "はじめてのお金の相談"
+};
+/* Apps Script を公開（デプロイ）したときの「ウェブアプリのURL」 */
+var API_URL = "https://script.google.com/macros/s/AKfycbz-f4Uc6Uu1oIBtMBzYpgRk7ElW_Uj2EvVbFCftjUDrvV9O9vhS2-1gr3w80WMRd5rmsA/exec";
+/* ===================== ここから下は触らない ===================== */
+</script>
+<style>
+:root{--paper:#F5FBF8;--white:#fff;--soft:#E3F3EE;--line:#C4E0D8;--navy:#0F4A40;--ink:#17332D;--sub:#44605A;--green:#008E78;--gold:#F07A1C;--err:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;font-weight:500;font-size:18px;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;margin-bottom:22px}
+.kapi{width:96px;height:96px;display:block;margin:0 auto 6px}
+.who{display:inline-block;font-size:16px;font-weight:700;color:var(--sub);background:var(--soft);border-radius:999px;padding:6px 16px}
+h1{font-size:28px;line-height:1.4;color:var(--navy);margin:14px 0 8px;font-weight:900}
+.lead{font-size:18px;color:var(--sub);margin:0}
+.card{background:var(--white);border:2px solid var(--line);border-radius:18px;padding:24px 20px;margin:16px 0}
+.stepk{font-size:16px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin:0 0 4px}
+h2{font-size:22px;font-weight:700;color:var(--navy);line-height:1.5;margin:0 0 14px}
+.msg{font-size:17px;color:var(--sub);margin:0}
+.err{color:var(--err);font-weight:700;background:#FDECEA;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:17px}
+/* カレンダー */
+.mnav{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.mnav b{font-size:20px;color:var(--navy)}
+.mnav button{font:inherit;font-size:22px;font-weight:900;width:48px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--soft);color:var(--navy);cursor:pointer}
+.mnav button:disabled{opacity:.3;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.wd{font-size:14px;font-weight:700;color:var(--sub);padding:2px 0}
+.wd.sun{color:#C0392B}.wd.sat{color:#2C6FB7}
+.day{font:inherit;font-size:18px;font-weight:700;aspect-ratio:1/1;min-height:42px;border-radius:12px;border:2px solid transparent;background:none;color:#B8C7C2;padding:0;display:flex;align-items:center;justify-content:center}
+.day.ok{background:var(--soft);border-color:var(--line);color:var(--navy);cursor:pointer}
+.day.ok:hover,.day.ok:focus-visible{border-color:var(--green);outline:none}
+.day.sel{background:var(--green);border-color:var(--green);color:#fff}
+.legend{font-size:15px;color:var(--sub);margin:10px 0 0}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:5px;background:var(--soft);border:2px solid var(--line);vertical-align:-2px;margin-right:4px}
+/* 時間 */
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.time{font:inherit;font-size:19px;font-weight:700;color:var(--navy);background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:14px 4px;cursor:pointer}
+.time:hover,.time:focus-visible{border-color:var(--green);background:#fff;outline:none}
+/* 入力 */
+.chosen{font-size:19px;font-weight:700;color:var(--navy);background:var(--soft);border-radius:14px;padding:12px 16px;margin:0 0 6px}
+label{display:block;font-weight:700;color:var(--navy);margin:16px 0 6px}
+.req,.opt{font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.req{background:var(--gold);color:#fff}.opt{background:var(--soft);color:var(--sub)}
+input,textarea{font:inherit;font-size:18px;width:100%;border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{border-color:var(--green);outline:none}
+textarea{min-height:120px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two label{margin-top:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.btn{font:inherit;display:block;width:100%;font-size:21px;font-weight:900;color:#fff;background:var(--green);border:0;border-radius:14px;padding:18px;cursor:pointer;margin-top:22px}
+.btn:disabled{opacity:.6;cursor:default}
+.back{font:inherit;font-size:16px;font-weight:700;color:var(--sub);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline}
+.center{text-align:center}
+/* 確認 */
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{padding:10px 0;border-bottom:1px solid var(--line)}
+dt{font-size:15px;font-weight:700;color:var(--sub)}
+dd{margin:0;font-size:18px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.note{font-size:16px;color:var(--sub);margin:14px 0 0}
+.done-t{font-size:26px;font-weight:900;color:var(--navy);margin:6px 0 10px;text-align:center}
+footer{text-align:center;font-size:15px;color:var(--sub);margin-top:30px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="kapi" viewBox="0 0 240 240" role="img" aria-label="カピバラのカピまる">
+      <g stroke="#5A3A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="120" cy="175" rx="78" ry="50" fill="#C08F5E"/>
+        <ellipse cx="120" cy="187" rx="46" ry="32" fill="#E2BE92" stroke="none"/>
+        <ellipse cx="85" cy="222" rx="16" ry="8" fill="#7A4F30"/>
+        <ellipse cx="155" cy="222" rx="16" ry="8" fill="#7A4F30"/>
+        <ellipse cx="96" cy="172" rx="11" ry="8" fill="#9A6A44"/>
+        <ellipse cx="144" cy="172" rx="11" ry="8" fill="#9A6A44"/>
+        <ellipse cx="72" cy="52" rx="10" ry="9" fill="#8C5E3C"/>
+        <ellipse cx="168" cy="52" rx="10" ry="9" fill="#8C5E3C"/>
+        <rect x="52" y="45" width="136" height="112" rx="52" fill="#C08F5E"/>
+        <path d="M112 47 Q115 35 120 44 Q125 33 128 47" fill="none"/>
+        <rect x="72" y="94" width="96" height="58" rx="29" fill="#A87850" stroke="none"/>
+      </g>
+      <ellipse cx="106" cy="112" rx="5" ry="3.5" fill="#3B2414"/>
+      <ellipse cx="134" cy="112" rx="5" ry="3.5" fill="#3B2414"/>
+      <path d="M108 128 Q114 136 120 129 Q126 136 132 128" fill="none" stroke="#3B2414" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="90" cy="86" r="6.5" fill="#2B1A0E"/>
+      <circle cx="150" cy="86" r="6.5" fill="#2B1A0E"/>
+      <circle cx="92.5" cy="83.5" r="2.2" fill="#fff"/>
+      <circle cx="152.5" cy="83.5" r="2.2" fill="#fff"/>
+      <ellipse cx="68" cy="112" rx="9" ry="6" fill="#F2A7A0" opacity="0.85"/>
+      <ellipse cx="172" cy="112" rx="9" ry="6" fill="#F2A7A0" opacity="0.85"/>
+    </svg>
+    <span class="who" id="who"></span>
+    <h1 id="ttl"></h1>
+    <p class="lead">Zoomでお話しする60分の相談です。<br>ご都合のよい日時をお選びください。</p>
+  </header>
+
+  <!-- 1. 日にちと時間 -->
+  <section class="card" id="pick">
+    <p class="stepk">1 / 3</p>
+    <h2>日にちを選んでください</h2>
+    <p class="err" id="pickErr" hidden></p>
+    <p class="msg" id="loading">空いている日を読みこんでいます…</p>
+    <div id="cal" hidden>
+      <div class="mnav"><button type="button" id="prevM" aria-label="前の月">‹</button><b id="mTitle"></b><button type="button" id="nextM" aria-label="次の月">›</button></div>
+      <div class="grid" id="grid"></div>
+      <p class="legend"><i></i>の日は、予約できる時間があります</p>
+    </div>
+    <div id="timesBox" hidden>
+      <h2 style="margin-top:22px" id="timesTitle"></h2>
+      <div class="times" id="times"></div>
+    </div>
+  </section>
+
+  <!-- 2. お名前など -->
+  <section class="card" id="form" hidden>
+    <p class="stepk">2 / 3</p>
+    <h2>お名前とご連絡先</h2>
+    <p class="chosen" id="chosen1"></p>
+    <button type="button" class="back" id="rePick">日時を選び直す</button>
+    <p class="err" id="formErr" hidden></p>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="two">
+        <div><label for="ln">姓<span class="req">必須</span></label><input id="ln" maxlength="30" autocomplete="off"></div>
+        <div><label for="fn">名<span class="req">必須</span></label><input id="fn" maxlength="30" autocomplete="off"></div>
+      </div>
+      <label for="em">メールアドレス<span class="req">必須</span></label>
+      <input id="em" type="email" inputmode="email" maxlength="254" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <label for="tp">いちばん相談したいこと<span class="opt">任意</span></label>
+      <textarea id="tp" maxlength="1000" autocomplete="off" placeholder="例：老後のお金がどのくらい必要か知りたい"></textarea>
+      <div class="hp" aria-hidden="true"><label for="website">この欄は空のままにしてください</label><input id="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">入力内容を確認する</button>
+    </form>
+    <p class="note">ご入力いただいた内容は、ご予約のご連絡のためだけに使います。このページやお使いのブラウザには残りません。</p>
+  </section>
+
+  <!-- 3. 確認 -->
+  <section class="card" id="confirm" hidden>
+    <p class="stepk">3 / 3</p>
+    <h2>この内容で予約しますか？</h2>
+    <p class="err" id="confErr" hidden></p>
+    <dl>
+      <div><dt>日時</dt><dd id="cWhen"></dd></div>
+      <div><dt>お名前</dt><dd id="cName"></dd></div>
+      <div><dt>メールアドレス</dt><dd id="cMail"></dd></div>
+      <div><dt>いちばん相談したいこと</dt><dd id="cTopic"></dd></div>
+    </dl>
+    <button class="btn" type="button" id="sendBtn">この内容で予約する</button>
+    <div class="center"><button type="button" class="back" id="fix">戻って直す</button></div>
+  </section>
+
+  <!-- 完了 -->
+  <section class="card" id="done" hidden>
+    <svg class="kapi" viewBox="0 0 240 240" role="img" aria-label="おじぎをするカピまる">
+      <g fill="none" stroke="#C9A27C" stroke-width="4" stroke-linecap="round">
+        <path d="M34 70 Q26 82 34 94"/><path d="M22 62 Q10 82 22 102"/>
+        <path d="M206 70 Q214 82 206 94"/><path d="M218 62 Q230 82 218 102"/>
+      </g>
+      <g stroke="#5A3A22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="120" cy="178" rx="78" ry="48" fill="#C08F5E"/>
+        <ellipse cx="120" cy="192" rx="46" ry="28" fill="#E2BE92" stroke="none"/>
+        <ellipse cx="85" cy="222" rx="16" ry="8" fill="#7A4F30"/>
+        <ellipse cx="155" cy="222" rx="16" ry="8" fill="#7A4F30"/>
+        <g transform="translate(120 112) scale(0.96 0.9) translate(-120 -80)">
+          <ellipse cx="78" cy="42" rx="11" ry="9" fill="#8C5E3C"/>
+          <ellipse cx="162" cy="42" rx="11" ry="9" fill="#8C5E3C"/>
+          <rect x="52" y="30" width="136" height="118" rx="54" fill="#C08F5E"/>
+          <path d="M104 33 Q110 18 118 31 Q124 16 132 33" fill="none"/>
+          <rect x="74" y="98" width="92" height="52" rx="26" fill="#A87850" stroke="none"/>
+        </g>
+        <ellipse cx="108" cy="205" rx="11" ry="8" fill="#9A6A44"/>
+        <ellipse cx="132" cy="205" rx="11" ry="8" fill="#9A6A44"/>
+      </g>
+      <g fill="none" stroke="#2B1A0E" stroke-width="4" stroke-linecap="round">
+        <path d="M82 102 Q90 108 98 102"/><path d="M142 102 Q150 108 158 102"/>
+      </g>
+      <ellipse cx="107" cy="128" rx="5" ry="3.5" fill="#3B2414"/>
+      <ellipse cx="133" cy="128" rx="5" ry="3.5" fill="#3B2414"/>
+      <path d="M110 141 Q115 147 120 142 Q125 147 130 141" fill="none" stroke="#3B2414" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="70" cy="122" rx="9" ry="6" fill="#F2A7A0" opacity="0.85"/>
+      <ellipse cx="170" cy="122" rx="9" ry="6" fill="#F2A7A0" opacity="0.85"/>
+    </svg>
+    <p class="done-t">ご予約を承りました</p>
+    <p class="chosen center" id="dWhen"></p>
+    <p class="note">確認のメールをお送りしました。ZoomのURLも、そのメールに書いてあります。<br>しばらくたっても届かないときは、迷惑メールのフォルダもご覧ください。</p>
+    <p class="note">ご都合が合わなくなったときは、届いたメールにご返信ください。</p>
+  </section>
+
+  <footer>このページは <span id="fName"></span> が作成しました。</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var WD=["日","月","火","水","木","金","土"];
+  document.title=OWNER.pageTitle+"｜ご予約";
+  $("who").textContent=OWNER.name+"｜"+OWNER.title;
+  $("ttl").textContent=OWNER.pageTitle;
+  $("fName").textContent=OWNER.name;
+
+  /* お客さまの入力は、この画面の中だけで持ち、保存はしない */
+  var days={}, token="", dur=60, ym=null, minYM=null, maxYM=null, selDate="", selTime="", data=null, sending=false;
+
+  function show(id){ ["pick","form","confirm","done"].forEach(function(k){$(k).hidden=(k!==id)}); window.scrollTo(0,0); }
+  function err(id,text){ $(id).textContent=text||""; $(id).hidden=!text; }
+  function parts(key){ var a=key.split("-"); return {y:+a[0],m:+a[1],d:+a[2]}; }
+  function wdOf(y,m,d){ return new Date(Date.UTC(y,m-1,d)).getUTCDay(); }
+  function pad(n){ return (n<10?"0":"")+n; }
+  function addMin(hhmm,min){ var a=hhmm.split(":"),t=+a[0]*60+ +a[1]+min; return pad(Math.floor(t/60))+":"+pad(t%60); }
+  function dayLabel(key){ var p=parts(key); return p.m+"月"+p.d+"日（"+WD[wdOf(p.y,p.m,p.d)]+"）"; }
+  function whenLabel(){ return dayLabel(selDate)+" "+selTime+"〜"+addMin(selTime,dur); }
+
+  var MSG={
+    taken:"申し訳ありません。その時間は、たった今ほかの方のご予約が入りました。別の時間をお選びください。",
+    old:"ページを開いてから時間がたったため、もう一度日時をお選びください。",
+    busy:"ただいま混み合っています。少し時間をおいて、もう一度お試しください。",
+    input:"入力内容をご確認ください。",
+    net:"通信がうまくいきませんでした。電波のよい所で、もう一度お試しください。"
+  };
+
+  function load(msg){
+    $("loading").hidden=false; $("cal").hidden=true; $("timesBox").hidden=true; err("pickErr",msg||"");
+    if(!API_URL){ $("loading").textContent="ただいま準備中です。"; return; }
+    $("loading").textContent="空いている日を読みこんでいます…";
+    fetch(API_URL,{method:"GET",cache:"no-store",credentials:"omit"})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(!j||!j.ok) throw 0;
+        days=j.days||{}; token=j.token||""; dur=j.durationMin||60;
+        var keys=Object.keys(days).sort();
+        if(!keys.length){ $("loading").textContent="いまは予約できる日がありません。日をあらためてご覧ください。"; return; }
+        var f=parts(keys[0]), l=parts(keys[keys.length-1]);
+        minYM={y:f.y,m:f.m}; maxYM={y:l.y,m:l.m};
+        if(!ym||cmp(ym,minYM)<0||cmp(ym,maxYM)>0) ym={y:f.y,m:f.m};
+        if(selDate&&!days[selDate]) selDate="";
+        $("loading").hidden=true; $("cal").hidden=false; drawCal();
+        if(selDate) drawTimes();
+      })
+      .catch(function(){ $("loading").textContent=MSG.net; });
+  }
+  function cmp(a,b){ return (a.y-b.y)*12+(a.m-b.m); }
+  function drawCal(){
+    $("mTitle").textContent=ym.y+"年"+ym.m+"月";
+    $("prevM").disabled=cmp(ym,minYM)<=0; $("nextM").disabled=cmp(ym,maxYM)>=0;
+    var g=$("grid"); g.innerHTML="";
+    WD.forEach(function(w,i){ var s=document.createElement("div"); s.className="wd"+(i===0?" sun":i===6?" sat":""); s.textContent=w; g.appendChild(s); });
+    var first=wdOf(ym.y,ym.m,1), last=new Date(Date.UTC(ym.y,ym.m,0)).getUTCDate();
+    for(var i=0;i<first;i++) g.appendChild(document.createElement("div"));
+    for(var d=1; d<=last; d++){
+      var key=ym.y+"-"+pad(ym.m)+"-"+pad(d), b=document.createElement("button");
+      b.type="button"; b.textContent=d; b.className="day";
+      if(days[key]){
+        b.className+=" ok"+(key===selDate?" sel":"");
+        b.setAttribute("aria-label",dayLabel(key)+" 予約できます");
+        b.onclick=(function(k){return function(){ selDate=k; drawCal(); drawTimes(); };})(key);
+      } else { b.disabled=true; b.setAttribute("aria-label",dayLabel(key)+" 予約できません"); }
+      g.appendChild(b);
+    }
+  }
+  function drawTimes(){
+    $("timesTitle").textContent=dayLabel(selDate)+"の空いている時間";
+    var t=$("times"); t.innerHTML="";
+    (days[selDate]||[]).forEach(function(hm){
+      var b=document.createElement("button"); b.type="button"; b.className="time"; b.textContent=hm;
+      b.onclick=function(){ selTime=hm; $("chosen1").textContent=whenLabel(); err("formErr",""); show("form"); $("ln").focus(); };
+      t.appendChild(b);
+    });
+    $("timesBox").hidden=false;
+    $("timesBox").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  $("prevM").onclick=function(){ ym=ym.m===1?{y:ym.y-1,m:12}:{y:ym.y,m:ym.m-1}; drawCal(); };
+  $("nextM").onclick=function(){ ym=ym.m===12?{y:ym.y+1,m:1}:{y:ym.y,m:ym.m+1}; drawCal(); };
+  $("rePick").onclick=function(){ show("pick"); };
+
+  var EMAIL=/^[^\s@<>()",;:\\\[\]]+@[^\s@<>()",;:\\\[\]]+\.[^\s@<>()",;:\\\[\]]+$/;
+  $("f").onsubmit=function(e){
+    e.preventDefault();
+    var ln=$("ln").value.trim(), fn=$("fn").value.trim(), em=$("em").value.trim(), tp=$("tp").value.trim();
+    if(!ln||!fn){ err("formErr","お名前（姓・名）をご入力ください。"); return; }
+    if(!EMAIL.test(em)){ err("formErr","メールアドレスをご確認ください。"); return; }
+    data={lastName:ln,firstName:fn,email:em,topic:tp,website:$("website").value};
+    $("cWhen").textContent=whenLabel(); $("cName").textContent=ln+" "+fn;
+    $("cMail").textContent=em; $("cTopic").textContent=tp||"（記入なし）";
+    err("confErr",""); show("confirm");
+  };
+  $("fix").onclick=function(){ show("form"); };
+
+  $("sendBtn").onclick=function(){
+    if(sending||!data) return;
+    sending=true; $("sendBtn").disabled=true; $("sendBtn").textContent="お送りしています…";
+    var body=JSON.stringify({start:selDate+" "+selTime,lastName:data.lastName,firstName:data.firstName,email:data.email,topic:data.topic,website:data.website,token:token});
+    fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,credentials:"omit",cache:"no-store"})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(j&&j.ok){
+          $("dWhen").textContent=j.when||whenLabel();
+          forget(); show("done"); return;
+        }
+        var code=(j&&j.error)||"net";
+        if(code==="taken"||code==="old"){ selTime=""; show("pick"); load(MSG[code]); return; }
+        err("confErr",MSG[code]||MSG.net);
+      })
+      .catch(function(){ err("confErr",MSG.net); })
+      .then(function(){ body=null; sending=false; $("sendBtn").disabled=false; $("sendBtn").textContent="この内容で予約する"; });
+  };
+  /* 予約が終わったら、入力を画面からも消す */
+  function forget(){ $("f").reset(); data=null; ["cName","cMail","cTopic","cWhen"].forEach(function(k){$(k).textContent=""}); selDate=""; selTime=""; }
+
+  load();
+})();
+</script>
+</body>
+</html>

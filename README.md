@@ -5,6 +5,7 @@
 | ページ | ファイル |
 |---|---|
 | 診断ページ | `index.html` |
+| 予約ページ（はじめてのお金の相談） | `yoyaku/index.html` |
 | 🐿️ リス型の特典 | `tokuten/risu.html` |
 | 🐦 ツバメ型の特典 | `tokuten/tsubame.html` |
 | 🐘 ゾウ型の特典 | `tokuten/zou.html` |
